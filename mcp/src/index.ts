@@ -4,6 +4,7 @@ import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { CallToolRequestSchema, ListToolsRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { MAX_MARKDOWN_BYTES, magzdownUrl } from "./encode.js";
+import { openerCommand } from "./opener.js";
 
 const TOOL = {
   name: "open_in_magzdown",
@@ -23,7 +24,7 @@ const TOOL = {
   },
 } as const;
 
-const server = new Server({ name: "magzdown", version: "0.1.1" }, { capabilities: { tools: {} } });
+const server = new Server({ name: "magzdown", version: "0.1.2" }, { capabilities: { tools: {} } });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: [TOOL] }));
 
@@ -45,8 +46,11 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
   const url = magzdownUrl(args.markdown);
   const title = typeof args.title === "string" && args.title.trim() ? args.title.trim() : "Open in Magzdown";
   if (process.env.MAGZDOWN_AUTO_OPEN === "1") {
-    const opener = process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
-    execFile(opener, [url], () => {});
+    const { command, args, windowsVerbatimArguments } = openerCommand(url);
+    execFile(command, args, { windowsVerbatimArguments, windowsHide: true }, (err) => {
+      // stdout carries the MCP protocol, so report on stderr.
+      if (err) console.error(`magzdown: could not open the link with ${command}: ${err.message}`);
+    });
   }
   return { content: [{ type: "text", text: `[${title}](${url})` }] };
 });
