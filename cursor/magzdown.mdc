@@ -29,7 +29,7 @@ The document travels inside the URL, so the link is the document: anyone holding
 1. UTF-8 bytes of the markdown.
 2. Prepend bytes `0x01 0x00`.
 3. Base64, then `+` to `-`, `/` to `_`, strip `=` padding.
-4. URL: `https://www.magzdown.com/open?md=<encoded>`
+4. URL: `https://www.magzdown.com/open?source=agent#<encoded>`
 
 Check: `# Hi` encodes to `AQAjIEhp`. Full spec: https://www.magzdown.com/docs
 
@@ -38,14 +38,14 @@ Check: `# Hi` encodes to `AQAjIEhp`. Full spec: https://www.magzdown.com/docs
 Write the markdown to a file (for example `report.md`), then run one of these in the terminal.
 
 ```bash
-printf 'https://www.magzdown.com/open?md=%s\n' "$(printf '\x01\x00' | cat - report.md | base64 | tr '+/' '-_' | tr -d '=\n')"
+printf 'https://www.magzdown.com/open?source=agent#%s\n' "$(printf '\x01\x00' | cat - report.md | base64 | tr '+/' '-_' | tr -d '=\n')"
 ```
 
 ```python
 import base64, sys
 md = open(sys.argv[1], encoding="utf-8").read()
 enc = base64.urlsafe_b64encode(b"\x01\x00" + md.encode()).rstrip(b"=").decode()
-print("https://www.magzdown.com/open?md=" + enc)
+print("https://www.magzdown.com/open?source=agent#" + enc)
 ```
 
 ## Size guard
@@ -54,4 +54,4 @@ Run `wc -c < report.md` first. Over about 100 KB the URL may be truncated. Remov
 
 ## Hand it over
 
-Reply with a markdown link whose text is the document title, for example `[Q3 infra review](https://www.magzdown.com/open?md=...)`, plus one line saying what it is. Do not paste the full markdown as well.
+Reply with a markdown link whose text is the document title, for example `[Q3 infra review](https://www.magzdown.com/open?source=agent#...)`, plus one line saying what it is. Do not paste the full markdown as well.

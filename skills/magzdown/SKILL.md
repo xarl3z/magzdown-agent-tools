@@ -30,7 +30,7 @@ Spec: `shared/encode.md` in this repo, or https://www.magzdown.com/docs.
 1. UTF-8 bytes of the markdown.
 2. Prepend bytes `0x01 0x00`.
 3. Base64, then `+` to `-`, `/` to `_`, strip `=` padding.
-4. URL: `https://www.magzdown.com/open?md=<encoded>`
+4. URL: `https://www.magzdown.com/open?source=agent#<encoded>`
 
 Check: markdown `# Hi` encodes to `AQAjIEhp`.
 
@@ -41,7 +41,7 @@ Write the markdown to a file first (for example `report.md`), then run one of th
 Bash:
 
 ```bash
-printf 'https://www.magzdown.com/open?md=%s\n' "$(printf '\x01\x00' | cat - report.md | base64 | tr '+/' '-_' | tr -d '=\n')"
+printf 'https://www.magzdown.com/open?source=agent#%s\n' "$(printf '\x01\x00' | cat - report.md | base64 | tr '+/' '-_' | tr -d '=\n')"
 ```
 
 Python:
@@ -50,7 +50,7 @@ Python:
 import base64, sys
 md = open(sys.argv[1], encoding="utf-8").read()
 enc = base64.urlsafe_b64encode(b"\x01\x00" + md.encode()).rstrip(b"=").decode()
-print("https://www.magzdown.com/open?md=" + enc)
+print("https://www.magzdown.com/open?source=agent#" + enc)
 ```
 
 ## Size guard
@@ -63,4 +63,4 @@ wc -c < report.md
 
 ## Hand it over
 
-Give the user the URL as a markdown link with the document title as the text, for example `[Q3 infra review](https://www.magzdown.com/open?md=...)`. Say in one line what the link is. Do not also paste the full markdown; the link replaces it.
+Give the user the URL as a markdown link with the document title as the text, for example `[Q3 infra review](https://www.magzdown.com/open?source=agent#...)`. Say in one line what the link is. Do not also paste the full markdown; the link replaces it.
