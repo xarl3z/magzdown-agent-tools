@@ -1,6 +1,6 @@
 # magzdown-mcp
 
-One tool, `open_in_magzdown`. Input `{ markdown: string, title?: string }`. Output: a markdown link to `https://www.magzdown.com/open?md=...` that renders the document. Rejects markdown over 100 KB. Encoding is in [../shared/encode.md](../shared/encode.md).
+One tool, `open_in_magzdown`. Input `{ markdown: string, title?: string }`. Output: a markdown link to `https://www.magzdown.com/open?source=agent#...` that renders the document. Rejects markdown over 100 KB. Encoding is in [../shared/encode.md](../shared/encode.md).
 
 Set `MAGZDOWN_AUTO_OPEN=1` and the server also opens the link in your default browser (`open` on macOS, `xdg-open` on Linux, `start` on Windows).
 

@@ -23,7 +23,7 @@ const TOOL = {
   },
 } as const;
 
-const server = new Server({ name: "magzdown", version: "0.1.0" }, { capabilities: { tools: {} } });
+const server = new Server({ name: "magzdown", version: "0.1.1" }, { capabilities: { tools: {} } });
 
 server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: [TOOL] }));
 

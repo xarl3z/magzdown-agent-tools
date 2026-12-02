@@ -1,6 +1,6 @@
 {
   "name": "magzdown-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "MCP server with one tool, open_in_magzdown, that turns markdown into a Magzdown reader link.",
   "license": "MIT",
   "type": "module",
